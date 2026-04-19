@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách thiết bị</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="page-header">
+        <div>
+            <p class="eyebrow">Spring MVC Midterm</p>
+            <h1>Quản lý thiết bị điện tử</h1>
+            <p class="subtitle">Ứng dụng CRUD trong bộ nhớ cho cửa hàng công nghệ, đúng phạm vi bài làm rút gọn.</p>
+        </div>
+        <a class="button primary" th:href="@{/gadgets/create}">Thêm thiết bị</a>
+    </section>
+
+    <div class="alert success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <section class="card" th:if="${!#lists.isEmpty(gadgets)}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên thiết bị</th>
+                <th>Hãng</th>
+                <th>Tồn kho</th>
+                <th>Tên file ảnh</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="gadget : ${gadgets}">
+                <td th:text="${gadget.id}">1</td>
+                <td th:text="${gadget.productName}">iPhone 15</td>
+                <td th:text="${gadget.brand}">Apple</td>
+                <td th:text="${gadget.stockQuantity}">10</td>
+                <td th:text="${gadget.productImage != null ? gadget.productImage : 'Chưa cập nhật'}">iphone15.png</td>
+                <td class="action-cell">
+                    <a class="button secondary" th:href="@{|/gadgets/${gadget.id}/edit|}">Sửa</a>
+                    <form th:action="@{|/gadgets/${gadget.id}/delete|}" method="post"
+                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa thiết bị này?');">
+                        <button class="button danger" type="submit">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="empty-state card" th:if="${#lists.isEmpty(gadgets)}">
+        <h2>Kho hàng hiện đang trống</h2>
+        <p>Hãy thêm thiết bị đầu tiên để bắt đầu quản lý danh mục.</p>
+    </section>
+</main>
+</body>
+</html>

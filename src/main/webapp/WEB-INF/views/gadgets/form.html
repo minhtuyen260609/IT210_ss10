@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Biểu mẫu thiết bị</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="card form-card">
+        <div class="section-heading">
+            <p class="eyebrow">Gadget Management</p>
+            <h1 th:text="${pageTitle}">Thêm thiết bị</h1>
+            <p class="subtitle">Nhập thông tin thiết bị và lưu trực tiếp vào bộ nhớ tạm của ứng dụng.</p>
+        </div>
+
+        <form class="gadget-form" th:action="${formAction}" th:object="${gadgetForm}" method="post" novalidate>
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-field">
+                <label for="productName">Tên thiết bị</label>
+                <input id="productName" type="text" th:field="*{productName}" placeholder="Ví dụ: iPhone 15">
+                <p class="field-error" th:if="${#fields.hasErrors('productName')}" th:errors="*{productName}"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="brand">Hãng sản xuất</label>
+                <input id="brand" type="text" th:field="*{brand}" placeholder="Ví dụ: Apple">
+                <p class="field-error" th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="stockQuantity">Số lượng tồn kho</label>
+                <input id="stockQuantity" type="text" th:field="*{stockQuantity}" placeholder="Ví dụ: 12">
+                <p class="field-error" th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="productImage">Tên file ảnh</label>
+                <input id="productImage" type="text" th:field="*{productImage}" placeholder="Không bắt buộc">
+                <p class="hint">Trường này chỉ lưu dạng văn bản, không upload và không hiển thị thumbnail.</p>
+            </div>
+
+            <div class="form-actions">
+                <a class="button secondary" th:href="@{/gadgets}">Quay lại danh sách</a>
+                <button class="button primary" type="submit" th:text="${submitLabel}">Lưu thiết bị</button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
